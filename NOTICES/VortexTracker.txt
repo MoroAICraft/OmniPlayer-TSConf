@@ -1,0 +1,3 @@
+Vortex Tracker II · Sergey Bulba
+
+You can use this source code freely, only do references to author (Sergey Bulba).

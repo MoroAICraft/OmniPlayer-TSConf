@@ -1,0 +1,7 @@
+/build/
+/rebuilt/
+__pycache__/
+*.pyc
+*.CFG
+*.GPL
+*.log

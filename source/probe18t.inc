@@ -1,0 +1,122 @@
+; First free page is the private 18b scratch. Try only Spectrum images
+; with the last virtual quadrant present. Nothing from the input executes.
+probe18t:
+ call av_check18q
+ ; An earlier activation owns 6800 exclusively.
+ ld hl,(#72ce)
+ ld de,#5514
+ or a
+ sbc hl,de
+ ret nz
+ ld a,(#470b)
+ or a
+ ret nz
+ ld hl,#7808
+ ld a,(hl)
+ cp #d4
+ ret c
+ DUP 3
+ inc hl
+ inc a
+ cp (hl)
+ ret nz
+ EDUP
+ ld hl,#00da
+ cp (hl)
+ ret nc
+ rst #28
+ ld hl,(#f8fe)
+ ld de,#200d
+ or a
+ sbc hl,de
+ jp z,.candidate
+ ld hl,(#f8a9)
+ ld de,#28a7
+ or a
+ sbc hl,de
+ jp z,.candidate
+ ld hl,(#c90a)
+ ld de,#200d
+ or a
+ sbc hl,de
+ jp z,.candidate
+ ld hl,(#fe47)
+ ld de,#083e
+ or a
+ sbc hl,de
+ jp z,.candidate
+ ld hl,(#f989)
+ ld de,#0826
+ or a
+ sbc hl,de
+ jp z,.candidate
+ ld hl,(#fc87)
+ ld de,#3206
+ or a
+ sbc hl,de
+ jp z,.candidate
+ ld hl,(#c254)
+ ld de,#060e
+ or a
+ sbc hl,de
+ jp z,.candidate
+ ld hl,(#c259)
+ ld de,#040e
+ or a
+ sbc hl,de
+ jp z,.candidate
+ ld hl,(#de30)
+ ld de,#003e
+ or a
+ sbc hl,de
+ jp z,.candidate
+ ld a,(#780a)
+ rst #28
+ ld hl,(#ee4f)
+ ld de,#060e
+ or a
+ sbc hl,de
+ jp z,.candidate
+ ld hl,(#c943)
+ ld de,#7c2b
+ or a
+ sbc hl,de
+ jp z,.candidate
+ ld a,(#7809)
+ rst #28
+ ld hl,(#cfd8)
+ ld de,#fe10
+ or a
+ sbc hl,de
+ jr z,.candidate
+ ld a,(#780a)
+ rst #28
+ ld hl,(#c740)
+ ld de,#280d
+ or a
+ sbc hl,de
+ jp z,.candidate
+ ld hl,(#e5a3)
+ ld de,#c20d
+ or a
+ sbc hl,de
+ jp z,.candidate
+ jr .back
+.candidate:
+ ; The pinned e5 image in page 12h ends at 013Fh. Only the private
+ ; tail carries AY code, copied to this temporary window once at INIT.
+ ld a,#12
+ call #008e
+ ld hl,#e000
+ ld de,#9000
+ ld bc,#2000
+ ldir
+ ld a,(#780b)
+ rst #28
+ push iy
+ call #9000
+ pop iy
+.back:
+ ld a,(#7808)
+ rst #28
+ ret

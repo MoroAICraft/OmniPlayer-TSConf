@@ -1,0 +1,42 @@
+The MFM replay core is adapted from RoboPlay, by RoboSoft Inc., 2026.
+Source: https://gitlab.com/torihino/roboplay
+The upstream README explicitly licenses this work under the Simplified BSD
+License. The unchanged README and exact downloaded sources/hashes are kept
+in the research snapshot. Keep attribution and license with distributions.
+
+Original MoonBlaster FM source was consulted for behavior only. Its restrictive
+license is not used to justify copying its player into OmniPlayer.
+
+Adaptation: separate host callbacks; bounded USER loader; software register
+mirror; stereo command numbering corrected against the original behavior.
+Validation for this local test build is recorded in REPORT194_RU.txt.
+
+wave_patches.asm and waves.h are taken from the same RoboPlay repository.
+wave_patches.asm retains its attribution to the original MoonBlaster Wave
+tables by R. Schrijvers and M. Delorme. RoboPlay's repository-level BSD
+statement is evidence of its declared license, not a separate verification
+of rights to these historical tables. This local test kit is not a public
+release. Review the historical table permissions before public distribution.
+
+RoboPlay attribution: Copyright (c) 2026 RoboSoft Inc.
+Declared license: Simplified BSD License (BSD-2-Clause).
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+1. Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
